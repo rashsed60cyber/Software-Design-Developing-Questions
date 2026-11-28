@@ -1,73 +1,143 @@
-# Software Design – OBE-Based Question Development
+Software Design – OBE-Based Question Development
+Assignment Information
+Item	Details
+University	Mawlana Bhashani Science and Technology University
+Department	Information and Communication Technology (ICT)
+Course	Software Engineering and Project Management
+Course Code	ICT-3107
+Examination	3rd Year 1st Semester B.Sc. (Engg.) Final Examination – 2026
+Total Marks	40
+Duration	1 Hour
+Assessment Domain	Cognitive
+Framework	Revised Bloom's Taxonomy and BNQF-oriented OBE principles
 
-## Assignment Information
 
-| Item | Details |
-|---|---|
-| University | Mawlana Bhashani Science and Technology University |
-| Department | Information and Communication Technology (ICT) |
-| Course | Software Engineering and Project Management |
-| Course Code | ICT-3107 |
-| Total Marks | 40 |
-| Duration | 1 Hour |
-| Assessment Domain | Cognitive |
-| Framework | Revised Bloom's Taxonomy and BNQF-oriented OBE principles |
+Assignment Overview
+This repository presents an OBE-oriented Software Design question paper. The complete questions are displayed below so that they can be read directly on this GitHub page without downloading the PDF.
 
-## Repository Structure
+PDF versions:
+- [Download Question Paper PDF](Question-Paper/Software_Design_Question_Paper.pdf)
+- [Download OBE Blueprint and CO Mapping PDF](OBE-Mapping/OBE_Blueprint_and_CO_Mapping.pdf)
+Question Paper
+Mawlana Bhashani Science and Technology University
+Department of Information and Communication Technology (ICT)
+3rd Year 1st Semester B.Sc. (Engg.) Final Examination – 2026
 
-- `Question-Paper/Software_Design_Question_Paper.pdf` — two-page examination-style question paper.
-- `OBE-Mapping/OBE_Blueprint_and_CO_Mapping.pdf` — question-level blueprint, Bloom distribution, CO mapping and BNQF alignment.
-- `Documentation/Question_Blueprint.csv` — question-level data in CSV format.
-- `Documentation/Proposed_Course_Outcomes.md` — proposed COs and verification note.
-- `Documentation/Assessment_Notes.md` — marks and quality checks.
+Course Title: Software Engineering and Project Management
+Course Code: ICT-3107
+Time: 1 Hour
+Marks: 40
+N.B.
+1. Answer all five questions.
+2. The sequence should be maintained in answering each of the questions.
+3. Figures in the right margin indicate full marks.
+1. Software Design Fundamentals
+a) Define modular decomposition and information hiding. List the six levels of component coupling from lowest (best) to highest (worst) coupling. [2]
 
-## Question Paper Structure
+b) Distinguish between Architectural Design and Detailed Design, and explain why recording the rationale behind non-trivial design decisions enhances long-term software maintainability. [3]
 
-Five compulsory main questions, each carrying 8 marks (40 marks total). Most questions are divided into 2 + 3 + 3 marks; Q2 uses 2 + 2 + 4 marks to allow a code-based metrics problem.
+c) A legacy module named PayrollUtility groups three unrelated routines—`printCompanyHeader()`, calculateEmployeeTax(), and backupDatabaseLogs()—and directly modifies a global configuration flag shared across five other modules. Identify the cohesion and coupling problems and propose a concrete refactoring plan to achieve functional cohesion and data coupling. [3]
+2. Software Design Metrics
+a) State the meaning of Coupling Between Object classes (CBO), Lack of Cohesion of Methods 2 (LCOM2), and Weighted Methods per Class (WMC). [2]
 
-| Question | Topic |
-|---|---|
-| Q1 | Software Design Fundamentals |
-| Q2 | Software Design Metrics |
-| Q3 | Software Architecture |
-| Q4 | Gang of Four (GoF) Design Patterns |
-| Q5 | Enterprise Application Architecture and UI Design |
+b) Explain why an LCOM2 value greater than 1 may indicate poor class cohesion, and discuss how Depth of Inheritance Tree (DIT) relates to reuse and design complexity. [2]
 
-## Proposed Course Outcomes
+c) Analyze the following Java class and calculate CBO, McCabe WMC, RFC (excluding standard Java library calls), and LCOM2. State your counting assumptions and show intermediate steps. [4]
+public class OrderProcessor {
+    private PaymentGateway gateway;
+    private Logger logger;
+    private double taxRate;
 
-**Important:** These are proposed working CO statements based on the Software Design subject areas. They are not verified institutional CO statements. Replace them with the official five COs if the instructor has supplied them, then update the question mapping.
+    public OrderProcessor(PaymentGateway g, Logger l, double rate) {
+        gateway = g;
+        logger = l;
+        taxRate = rate;
+    }
 
-1. **CO1:** Explain software design fundamentals, modular decomposition, information hiding, coupling, cohesion, and design rationale.
-2. **CO2:** Explain and apply software design metrics, including CBO, LCOM2/LCOM3, WMC, RFC, and DIT.
-3. **CO3:** Explain, compare, and evaluate software architecture and architectural styles, including Layered, Event-Based, Blackboard/Repository, MVC, and Pipes and Filters.
-4. **CO4:** Explain and select GoF design patterns, and develop pattern-based solutions for object-oriented design problems.
-5. **CO5:** Explain Enterprise Application Architecture patterns and apply fundamental user-interface design principles.
+    public boolean processOrder(double amount) {
+        if (amount > 0) {
+            double total = amount + (amount * taxRate);
+            gateway.charge(total);
+            logger.log("Charged");
+            return true;
+        }
+        return false;
+    }
 
-## Revised Bloom's Taxonomy Distribution
+    public void resetRate() {
+        taxRate = 0.0;
+    }
+}
+3. Software Architecture
+a) Define software architecture and list five architectural styles covered in the course. [2]
 
-| Level | Marks | Percentage |
-|---|---:|---:|
-| K1 – Remember | 10 | 25% |
-| K2 – Understand | 11 | 27.5% |
-| K3 – Apply | 7 | 17.5% |
-| K4 – Analyze | 3 | 7.5% |
-| K5 – Evaluate | 6 | 15% |
-| K6 – Create | 3 | 7.5% |
-| **Total** | **40** | **100%** |
+b) Compare and contrast the Event-Based architectural style and the Blackboard/Repository architectural style with respect to component communication and shared-state management. [3]
 
-Remember and Understand account for **21 marks (52.5%)**, with the remaining marks sampling higher cognitive processes.
+c) An automated server log-analysis engine must ingest continuous text streams, filter malformed entries, mask sensitive IP addresses, and sort records by timestamp. Evaluate which architectural style is best suited for this system. Justify your choice over a Layered architecture, and identify one scenario where Model-View-Controller (MVC) would be more appropriate. [3]
+4. Gang of Four (GoF) Design Patterns
+a) Name the three classifications of Gang of Four (GoF) design patterns and list two patterns belonging to each category. [2]
 
-## BNQF / OBE Alignment
+b) Explain how the Decorator pattern acts as a flexible alternative to static subclassing, and differentiate the intent of the Adapter pattern from that of the Facade pattern. [3]
 
-The question paper uses measurable cognitive verbs, transparent marks, question-to-CO mapping, and explicit Revised Bloom's levels. No specific BNQF qualification level is claimed because the approved programme level and institutional mapping were not supplied. Confirm the applicable level and descriptors from official programme documentation before submission.
+c) A ride-hailing application must switch between Standard, Surge, and Discounted fare algorithms at runtime. Select an appropriate GoF design pattern and sketch a class outline showing the Context, Strategy interface, and concrete strategy classes. [3]
+5. Enterprise Application Architecture and UI Design
+a) List four fundamental User Interface (UI) design principles and name Martin Fowler's three inheritance-mapping strategies for Object-Relational Mapping (ORM). [2]
 
-## Source and Style
+b) Contrast Page Controller and Front Controller web-presentation patterns based on navigational complexity, and explain why an enterprise system serving both a web UI and a REST API benefits from a Service Layer above its Domain Model. [3]
 
-The assessment topics are based on the supplied Software Design course material. The uploaded examination-paper image was used as the layout and question-style reference: university header, course metadata, N.B. instructions, numbered main questions, lettered subparts, right-aligned marks, and a two-page exam-paper layout.
+c) A monitoring dashboard uses only red and green coloured dots (without labels or icons) to show failed vs. active transactions. Identify two UI information-presentation guidelines violated and propose a compliant fix. [3]
+Assessment Structure
+Main Question	Topic	Marks
+Q1	Software Design Fundamentals	8
+Q2	Software Design Metrics	8
+Q3	Software Architecture	8
+Q4	Gang of Four (GoF) Design Patterns	8
+Q5	Enterprise Application Architecture and UI Design	8
+Total		40
 
-## Final Verification
 
-- Confirm the five official CO statements with the instructor.
-- Verify metric definitions/formula conventions against the lecture slides.
+Revised Bloom's Taxonomy Distribution
+Level	Cognitive Process	Marks	Percentage
+K1	Remember	10	25%
+K2	Understand	11	27.5%
+K3	Apply	7	17.5%
+K4	Analyze	3	7.5%
+K5	Evaluate	6	15%
+K6	Create	3	7.5%
+Total		40	100%
+
+
+Knowledge and Understanding (K1 + K2) account for 21 marks (52.5%). The remaining marks assess application, analysis, evaluation and creation.
+Proposed Course Outcomes (COs)
+Important: The following CO statements are proposed working outcomes derived from the Software Design subject areas. They are not verified institutional CO statements. Replace them with the instructor-approved five COs if they have been supplied, then update the question mapping.
+1. CO1: Explain software design fundamentals, modular decomposition, information hiding, coupling, cohesion, and design rationale.
+2. CO2: Explain and apply software design metrics, including CBO, LCOM2/LCOM3, WMC, RFC, and DIT.
+3. CO3: Explain, compare, and evaluate software architecture and architectural styles, including Layered, Event-Based, Blackboard/Repository, MVC, and Pipes and Filters.
+4. CO4: Explain and select GoF design patterns, and develop pattern-based solutions for object-oriented design problems.
+5. CO5: Explain Enterprise Application Architecture patterns and apply fundamental user-interface design principles.
+Question-to-CO Mapping Summary
+Question	Proposed CO
+Q1	CO1
+Q2	CO2
+Q3	CO3
+Q4	CO4
+Q5	CO5
+
+
+For the detailed sub-question-level mapping and blueprint, see [OBE Blueprint and CO Mapping](OBE-Mapping/OBE_Blueprint_and_CO_Mapping.pdf).
+BNQF / OBE Alignment
+The question paper uses measurable cognitive verbs, transparent mark allocation, question-to-outcome mapping, and explicit Revised Bloom's Taxonomy levels. It assesses the Cognitive Domain and gives substantial weight to Knowledge and Understanding.
+
+No specific BNQF qualification level is claimed because the approved programme level and institutional mapping have not been provided. Confirm the applicable level and descriptors from official programme documentation before submission.
+Repository Contents
+- README.md — complete question paper and assignment overview, displayed on this page.
+- Question-Paper/Software_Design_Question_Paper.pdf — formatted examination-style PDF.
+- OBE-Mapping/OBE_Blueprint_and_CO_Mapping.pdf — question-level blueprint, Bloom distribution, CO mapping and BNQF alignment.
+- Documentation/Question_Blueprint.csv — question-level blueprint data.
+- Documentation/Proposed_Course_Outcomes.md — proposed CO statements and verification note.
+- Documentation/Assessment_Notes.md — marks distribution and quality checks.
+Final Verification Before Submission
+- Confirm the five official Course Outcomes with the instructor.
+- Verify metric definitions and formula conventions against the lecture slides.
 - Confirm the applicable BNQF programme level before naming one.
-- Keep the question paper, blueprint and README consistent.
+- Keep the README, question paper PDF and mapping PDF consistent.
